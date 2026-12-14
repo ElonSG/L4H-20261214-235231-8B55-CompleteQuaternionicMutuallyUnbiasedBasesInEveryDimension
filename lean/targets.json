@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-235231-8B55-CompleteQuaternionicMutuallyUnbiasedBasesInEveryDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "723c05e41c8980de80fada8f87ce6401107af01510304337cb1d188c1bedad35",
+      "source": {
+        "revision": "04a6cd63b3ecf1e55a08bb942153fb2acb99fb53",
+        "path": "README.md",
+        "sha256": "b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67",
+        "authors": [
+          "Daniel McNulty",
+          "Stefan Weigert"
+        ],
+        "locator": "Version one of the review. Page fifty-six, Subsection Nine dot Three, the paragraph opening with the existence of complete sets in general quaternionic spaces.",
+        "prior_credit": "Chterental and Đoković proved the upper bound in dimensions at least two. Problem Six dot Three in their preprint asks for the classification of unextendible sets in dimension three. The review credits Hoggar with complete examples in dimensions two and four and Kantor with complete examples in dimensions that are positive powers of four via symplectic spreads. McNulty and Weigert document the all-dimensions question in the 2024 review. Absolute priority remains undetermined."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, does the right quaternionic Hilbert space $\\mathbb{H}^d$ admit a family of $2d+1$ distinct pairwise mutually unbiased orthonormal bases? For $d\\ge 2$, this number is the upper bound for a family and defines a complete family.\n\nFor the inner product $\\langle u,v\\rangle=\\sum_{r=1}^{d}\\overline{u_r}\\,v_r$, two orthonormal bases $B$ and $C$ are mutually unbiased when\n$$\n|\\langle u,v\\rangle|^2=\\frac{1}{d}\\qquad\\text{for all }u\\in B,\\ v\\in C.\n$$\nProve existence in every such dimension or give a dimension in which a family of the stated size is impossible.",
+          "title": "Complete Quaternionic Mutually Unbiased Bases in Every Dimension",
+          "value": "Determine whether the upper bound for the number of pairwise mutually unbiased orthonormal bases in a quaternionic Hilbert space is attained in every dimension at least two."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，右四元数 Hilbert 空间 $\\mathbb{H}^d$ 中是否存在由 $2d+1$ 组不同的正交归一基组成的两两互无偏基组？当 $d\\ge 2$ 时，$2d+1$ 是基组大小的上界，达到该上界称为完整。\n\n内积取 $\\langle u,v\\rangle=\\sum_{r=1}^{d}\\overline{u_r}\\,v_r$。若正交归一基 $B$ 和 $C$ 满足\n$$\n|\\langle u,v\\rangle|^2=\\frac{1}{d}\\qquad (u\\in B,\\ v\\in C),\n$$\n则称这两组基互无偏。请证明每个这样的维度均存在所求基组，或给出一个维度并证明该维度不可能达到所要求的组数。",
+          "title": "任意维度的四元数空间是否存在完整的互无偏基组",
+          "value": "确定四元数 Hilbert 空间中两两互无偏的正交归一基组数上界是否在每个至少为二的维度都能达到。"
+        }
+      }
+    }
+  }
 }
