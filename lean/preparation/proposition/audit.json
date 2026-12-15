@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d = 0 被蕴含前件排除。d = 1 有直接见证，d = 2 是投影维数上界适用的首个维度。",
+      "clause": "positive-dimension",
+      "conclusion": "全称范围覆盖任意大的正整数，也保留三维等现有完整构造范围之外的维度。",
+      "definitions": "在 ℕ 中 0 < d 等价于 1 ≤ d。Fin d 有 d 个元素，作为列和坐标的独立下标集。",
+      "dependencies": "自然数次序、Fin 的基数及 d > 0 蕴含 Fin d 非空。",
+      "hypotheses": "只要求正维。诸如素数幂或四的幂只描述已知构造的适用维数。",
+      "nonvacuity": "取 d = 1 时前提成立，列下标集恰有一个元素。d = 3 也符合前提，需审查七组的存在性。",
+      "quantifiers": "对任意自然数 d 断言 0 < d 蕴含后续结论，即遍历所有正整数。存在见证位于 d 的量词内部，可以随 d 而变。",
+      "scope_and_credit": "逐字证据来自 README 第 5 行与 Target 第 4 行。综述 §9.3 的 all-dimensions 问句采用任意维度。https://arxiv.org/pdf/2410.23997v1#page=56 https://arxiv.org/pdf/2410.23997v2#page=66",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 时恰有一个乘积。取 u = i、v = j，则 conj(i)j = −k，核对了非交换乘法的顺序。",
+      "clause": "right-quaternionic-inner-product",
+      "conclusion": "⟨ua,vb⟩ = conj(a)⟨u,v⟩b，且 ⟨v,u⟩ = conj(⟨u,v⟩)。同时 ⟨u,u⟩ = Σᵣ |uᵣ|² ≥ 0，且取零当且仅当 u = 0。因此该和给出原题的右四元数内积。",
+      "definitions": "把原文坐标 1 到 d 依序对应到 Fin d。Quaternion ℝ 为实四元数，star 是四元数共轭。逐项先共轭 u 的坐标，再在其右乘 v 的坐标。",
+      "dependencies": "依赖四元数共轭、分配律、有限和以及正定的四元数模平方。",
+      "hypotheses": "标量从右作用，即 (u·a)ᵣ = uᵣa。四元数的共轭反转乘积，求和允许在各项共同提取左、右因子。",
+      "nonvacuity": "任意正维中，取同一个标准单位列作 u 与 v，只有一个坐标贡献 1，内积为 1。",
+      "quantifiers": "固定 d 后对任意 u、v 定义内积。有限和遍历每个坐标恰一次，随后同一内积用于基内和跨基比较。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行与 Target 第 5 至 6 行。Chterental 与 Đoković 在 §5 用列向量和共轭转置定义同一约定。https://arxiv.org/pdf/0708.4051v1#page=21",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 d = 1 时中心化投影空间为零维，上界推导止于 0 ≤ 0。d = 2、3、4 分别要求五、七、九组。",
+      "clause": "complete-family-size",
+      "conclusion": "一个基的中心化投影张成 d−1 维空间。用该基使投影对角化后，线性关系恰是各系数相等。不同基的两个中心化投影在实迹内积下配对为 |u*v|²−1/d，互无偏时为零。无迹 Hermitian 四元数矩阵空间的实维数为 d + 4d(d−1)/2 − 1 = (d−1)(2d+1)，因而 m 组满足 m(d−1) ≤ (d−1)(2d+1)。对 d ≥ 2 除以 d−1 即得上界，Target 的族大小恰好达到它。",
+      "definitions": "族中的每个成员是从 Fin d 到 ℍᵈ 的 d 列。对 d ≥ 2，完整组是大小恰达上界 2d+1 的互无偏基组。",
+      "dependencies": "依赖有限索引的基数、实迹的循环性、Hermitian 四元数矩阵的实维数及两两正交子空间的维数相加。",
+      "hypotheses": "上界的维数论证需 d ≥ 2。对每个基 B 及其单位列 u，中心化秩一投影为 uu* − I/d。基内完整性给出 Σ uu* = I。",
+      "nonvacuity": "二维取标准基与由矩阵两列 (1,a)、(1,−a) 除以 √2 得到的四组，a 遍历 1、i、j、k。异基相应内积为 (1 ± conj(a)b)/2，a ≠ b 时 conj(a)b 是纯虚单位，模平方为 1/2。",
+      "quantifiers": "每个满足正性前提的 d 都要求存在一个族。外层 Fin (2*d+1) 精确索引 2d+1 个成员，后续单射使像的基数也恰为 2d+1。",
+      "scope_and_credit": "逐字证据来自 README 第 5 行与 Target 第 7 行。上界是 Chterental 与 Đoković 的 Theorem 5.1，二维例子见 Theorem 5.3。Hoggar 的例子与 Kantor 的辛展构造按两版综述归功。https://arxiv.org/pdf/0708.4051v1#page=21 https://arxiv.org/pdf/0708.4051v1#page=22 https://arxiv.org/pdf/0708.4051v1#page=23 https://arxiv.org/pdf/2410.23997v1#page=56 https://arxiv.org/pdf/2410.23997v2#page=65 https://arxiv.org/pdf/2410.23997v2#page=66",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 d = 1 时模平方为 1，故用显式单射区分取不同单位向量的单列基。三个单列基生成同一右直线，正合 README 的单位向量约定。",
+      "clause": "distinct-bases",
+      "conclusion": "共用右直线将令某个跨组配对模平方为 1，与 1/d < 1 矛盾。因此在 d ≥ 2，各组即使忽略列次序和单位相位仍相异。反向将不同的基任意排列，得到不同的列族函数，故满足单射。",
+      "definitions": "函数单射比较的是有序列族。忽略次序后的基集合由列的像给出。投影表述还可将每列替换为其生成的右四元数直线。",
+      "dependencies": "函数相等的逐点解释、四元数模的乘法性、正整数倒数的实数比较及基内单位长度。",
+      "hypotheses": "对 d ≥ 2 有 1/d < 1。若两个单位列在同一右直线上，则存在单位四元数 a 使 v = ua，从而 ⟨u,v⟩ = a。",
+      "nonvacuity": "一维列族 (1)、(i)、(j) 的值两两不同。二维中共享同一单位列会产生模平方 1，而合格跨组配对需要 1/2。",
+      "quantifiers": "对任意两个组下标，若两个列族作为函数相等，则下标相等。结合跨组条件，对任意不同组的任意两列都有模平方 1/d。",
+      "scope_and_credit": "逐字证据来自 README 第 5 行与 Target 第 8 行。原文也在正交基的列矩阵和四元数直线两种表述间使用互无偏性。https://arxiv.org/pdf/0708.4051v1#page=21 https://arxiv.org/pdf/2410.23997v1#page=56",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 时只有 i = j 的归一条件，任一单位列均张成 ℍ。d = 2 时两条单位列的一个非对角内积取零，反向内积由共轭也为零。",
+      "clause": "orthonormal-bases",
+      "conclusion": "若该线性组合为零，对第 i 列取内积便得 aᵢ = 0，所以 d 列右线性无关。它们张成 d 维右向量空间 ℍᵈ，也可视为 A 是同为 4d 实维的空间间的单射，故满射。于是所编码的列族确为正交归一基。反向对任一正交归一基排列其列，直接得到该 δ 等式。",
+      "definitions": "把第 b 组列排成矩阵 A，内积给出 A* A 的各项。i = j 时内积为四元数 1，i ≠ j 时为 0，故 A* A = I。",
+      "dependencies": "使用右线性、有限维的维数定理和单位矩阵的分量公式。",
+      "hypotheses": "矩阵有恰 d 个列与 d 个坐标。乘法使用右线性组合，Σⱼ (bases b j) aⱼ 的系数 aⱼ 乘在各列右边。",
+      "nonvacuity": "对任意正维，以坐标单位列 eᵢ 作基时，Σᵣ conj(eᵢ(r))eⱼ(r) 恰为 δᵢⱼ。",
+      "quantifiers": "对每个组下标 b 和任意 i、j 要求 Kronecker δ 等式，覆盖所有对角和非对角位置。",
+      "scope_and_credit": "逐字证据来自 README 第 7 行与 Target 第 9 至 10 行。原文 §5 以保持同一内积的四元数矩阵列表示正交归一基。https://arxiv.org/pdf/0708.4051v1#page=21",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = c 由前件排除。b ≠ c 时 i = j 仍是所需配对。d = 1 时每对异基恰有一个配对。",
+      "clause": "all-cross-pairs",
+      "conclusion": "每个跨组 Gram 矩阵 Aᵦ* A꜀ 的所有条目均须满足平方模条件。交换 b 与 c 并交换列给出共轭内积，模平方相同，所以量化有序异基与原题的两两互无偏等价。",
+      "definitions": "u = bases b i，v = bases c j。i、j 是各自基中的列位置，可独立且可相等。",
+      "dependencies": "依赖 Fin 的非空性、内积的共轭对称性和模平方的共轭不变性。",
+      "hypotheses": "触发条件是两个组下标不等。各列的归一和同组的正交性已由单独的基内合取给出。",
+      "nonvacuity": "组数至少为三，d ≥ 1 使两个列下标域均非空。例如一维取 b = 0、c = 1 和 i = j = 0。",
+      "quantifiers": "任取 b、c，若 b ≠ c，则对每个 i 和每个 j 分别量化，总计每对有序异基有 d² 个配对。",
+      "scope_and_credit": "逐字证据来自 README 第 9 行与 Target 第 11 行。全列对条件见 Chterental 与 Đoković §5。https://arxiv.org/pdf/0708.4051v1#page=21",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 时右端是 1，d = 2 时是 1/2。任意正维中 q = 0 无法满足跨组等式。",
+      "clause": "squared-overlap",
+      "conclusion": "将 q 与其共轭相乘，虚部抵消且实部是四个平方之和。因此 Target 的等式就是 |⟨u,v⟩|² = 1/d，也等价于综述给出的相应直线夹角的余弦为 1/√d。",
+      "definitions": "若 q = a + bi + cj + ek，则 q 的模平方为 a² + b² + c² + e²。Target 的 re、imI、imJ、imK 读取这四个实分量，右端是实数除法。",
+      "dependencies": "使用四元数共轭乘积的坐标公式、自然数到实数的嵌入以及正实数平方根。",
+      "hypotheses": "d > 0 保证实数分母 (d : ℝ) 严格为正，基内条件保证 q 来自单位向量的内积。",
+      "nonvacuity": "二维取标准基的第一列与 (1,i)/√2，内积为 1/√2，平方模为 1/2。取第二列则内积为 i/√2，仍得同一平方模。",
+      "quantifiers": "等式位于异基及两个列下标的全称量词下，应用于每个相应的四元数内积 q。",
+      "scope_and_credit": "逐字证据来自 README 第 9 行与 Target 第 12 至 13 行。平方模定义见 Chterental 与 Đoković §5，角度形式见综述 §9.3。https://arxiv.org/pdf/0708.4051v1#page=21 https://arxiv.org/pdf/2410.23997v1#page=56",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "这里按单列向量区分三个基。按该约定单位四元数还给出任意多组，所以 2d+1 上界的适用域从 d = 2 开始。",
+      "clause": "one-dimensional-case",
+      "conclusion": "上述见证满足单射。每个基内内积 conj(u)u = 1，所有异基内积的模平方均为 1 = 1/d。于是全体正维的冻结命题与其 d ≥ 2 部分在经典数学中等价，可将这一见证补到任何 d ≥ 2 的统一存在结论。",
+      "definitions": "取 bases 0、bases 1、bases 2 的唯一坐标依次为 1、i、j。三个四元数的单位分量各在不同位置，因此对应的函数两两不同。",
+      "dependencies": "用 Fin 1 仅有一个元素、四元数单位元与虚单位的范数、共轭及范数乘法性。",
+      "hypotheses": "在一维中任一单位四元数都可作为正交归一基的唯一列。若 u、v 为单位四元数，则 |conj(u)v|² = |u|²|v|²。",
+      "nonvacuity": "1、i、j 的四元数坐标直接给出三个实际成员，例如 ⟨i,j⟩ = −k，模平方为 1。",
+      "quantifiers": "把外层 d 专门取为 1，存在量词要求给出 Fin 3 上的族，每一成员只有一个向量，向量也只有一个坐标。",
+      "scope_and_credit": "逐字证据来自 README 第 19 行与 Target 第 7 至 8 行，Target 第 9 至 13 行的两个条件由上述计算验证。一维例子是冻结登记的边界说明。Chterental 与 Đoković 的 Theorem 5.1 自 d = 2 起适用。https://arxiv.org/pdf/0708.4051v1#page=21",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d = 1 已有见证，d = 2 的五组也已有见证。三维不可扩张的四组例子约束该组的扩充，三维反例需要排除所有七组候选。",
+      "clause": "existence-or-counterexample",
+      "conclusion": "对每个正维给出满足条件的族即可证明 Target。若某个固定正维达不到指定组数，则在该维实例化 Target 即产生矛盾。反过来，经典量词否定从 ¬Target 得到这类反例维度。综述记载三维七组仍待构造或排除。",
+      "definitions": "结论是封闭的 Prop。它的正向内容是全维存在，否定内容是某一正维的完整组不可能。",
+      "dependencies": "使用经典量词否定、蕴含的否定与固定维度的显式见证。",
+      "hypotheses": "在任取的正维，候选的三个要求是单射、基内正交归一、跨基模平方等式。反例维度必须排除同时满足三项的族。",
+      "nonvacuity": "在 d ≥ 2 的投影维数不等式中，令 m = 2d+1 只达到等号允许的大小。等号能否由实际基族实现正是原问。",
+      "quantifiers": "先对所有 d 量化，再在每个正维选择候选族。经典否定把外层全称转为存在一个 d > 0，并排除该 d 的每个候选族。",
+      "scope_and_credit": "逐字证据来自 README 第 11 行与 Target 第 4 至 7 行。全维问句归于两版综述的记录，三维不可扩张分类归于 Chterental 与 Đoković 的 Problem 6.3。https://arxiv.org/pdf/2410.23997v1#page=56 https://arxiv.org/pdf/2410.23997v2#page=66 https://arxiv.org/pdf/0708.4051v1#page=28",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a80d5fb415650b0dbe67a590fd2f3f1758f4447df210f90d17856cc5e2a6086e",
+  "repository": "lean4human/L4H-20261214-235231-8B55-CompleteQuaternionicMutuallyUnbiasedBasesInEveryDimension",
+  "reviewer_operation": "site-review-f9cVUwpbX3fjn-lOR-Le8jh_sMZi5fi-xeouKppARwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "管理回执 review-envelope.json 为 HTTP 200，其正文与 review-context.json 完全相等，状态 awaiting_review。registered-context.json 的 HTTP 200 正文确认永久题号 L4H-20261214-235231-8B55-CompleteQuaternionicMutuallyUnbiasedBasesInEveryDimension、登记对象 6b20813fde896e54160f8b55、revision 与 publishedRevision 均为 1。题仓、准备目录与冻结链接一致，README 与 Target 均指向源提交 04a6cd63b3ecf1e55a08bb942153fb2acb99fb53。README 第 1、5 至 11、15、19 行分别复现登记标题、题面、来源及假设，也与实施请求及其英文翻译一致。README 的 SHA-256 为 b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67。登记与实施请求解码所得 Lean 声明含末尾换行，均与冻结 Target 的 616 字节逐字节一致，重算 SHA-256 为 723c05e41c8980de80fada8f87ce6401107af01510304337cb1d188c1bedad35。https://github.com/lean4human/L4H-20261214-235231-8B55-CompleteQuaternionicMutuallyUnbiasedBasesInEveryDimension/blob/04a6cd63b3ecf1e55a08bb942153fb2acb99fb53/README.md https://github.com/lean4human/L4H-20261214-235231-8B55-CompleteQuaternionicMutuallyUnbiasedBasesInEveryDimension/blob/04a6cd63b3ecf1e55a08bb942153fb2acb99fb53/lean/targets/proposition/Target.lean\n\n实施件 quaternionic-origin-revision-Covg6I/publication-request.json 的 SHA-256 为 cb7629ab31d9e59a3c3f544b61c1f974c8dd964530968ca293242f17d10cec93，与实施回执相符。与上一版请求比较，变动为来源及双语来源、引文和登记的 locator 与 priorCredit。管理 content 增补 subjects 及两种语言的主题标签，并在首条来源的 origin 中加入空的 proposers 数组。sourceYear 仍为 2024。登记 authors 为 Daniel McNulty、Stefan Weigert，kind 为 open-question。该著者记录对应可核实的综述出处，proposers 留空与绝对优先权待考一致。\n\n两份固定综述 PDF 首页直接确认作者及日期。v1（2024 年 10 月 31 日）印刷页与 PDF 页 56、v2（2026 年 3 月 26 日）印刷页与 PDF 页 66 的 §9.3 都写道 “The existence of complete sets in general quaternionic spaces ℍᵈ with arbitrary dimension d ∈ ℕ, is, to our knowledge, an open question.” 这里转写了数学符号并合并换行。重算两个 PDF 的 SHA-256 依次为 be6205b9fb74e900bd58174d5b70c5df5d926381153082c8517889d47305a979 与 a655fecb11ebf5be1293ae6cf264942ad060acf252b7ca79c6ef95971e1df620，与实施回执相符。上下文给出四元数域和 2d+1 组的含义，并讨论从二维开始的上界。v1 是所给材料中可核实的较早全维出处，v2 是开放状态的日期证据。https://arxiv.org/pdf/2410.23997v1#page=1 https://arxiv.org/pdf/2410.23997v1#page=55 https://arxiv.org/pdf/2410.23997v1#page=56 https://arxiv.org/pdf/2410.23997v2#page=1 https://arxiv.org/pdf/2410.23997v2#page=65 https://arxiv.org/pdf/2410.23997v2#page=66\n\nChterental 与 Đoković 的 arXiv:0708.4051v1 固定 PDF，SHA-256 为 5fde53c047b219b2992736031778871f43f4c23da9f48bae7561817ebfa262c6。第 21 至 22 页 §5 定义标准右内积、跨基条件与完整性，并证明 d ≥ 2 的上界（Theorem 5.1）。第 23 页 Theorem 5.3 给出二维的五组及唯一性结论。第 22 页将 maximal 定义为不可再加一组，第 28 页 Problem 6.3 问 “Determine all maximal sets of MUB in ℍ³.” 同页记录四组例子。针对一个四组族的不可扩张结论只排除包含该族的扩充，排除三维七组需要对所有候选族成立。Hoggar 的二维五组和四维九组取自综述对其 1982 年直线组的归功，定位 v1 第 56 页 [188] 及 v2 第 65 页 [189]。Kantor 的 1995 年辛展构造由两版 [214] 引用，综述从 d = 2ⁿ⁻²、n 为偶数的直线组读出完整基组，在 d ≥ 2 的范围恰为四的正整数次幂。这两项的书目由固定 DOI 元数据核对，构造范围由两版综述核对。https://arxiv.org/pdf/0708.4051v1#page=21 https://arxiv.org/pdf/0708.4051v1#page=22 https://arxiv.org/pdf/0708.4051v1#page=23 https://arxiv.org/pdf/0708.4051v1#page=28 https://arxiv.org/pdf/2410.23997v1#page=56 https://arxiv.org/pdf/2410.23997v2#page=65 https://arxiv.org/pdf/2410.23997v2#page=66 https://doi.org/10.1016/S0195-6698(82)80035-8 https://doi.org/10.1016/0024-3795(95)00549-7\n\n量词、右内积的乘法顺序、正交归一列的张成性质、族的大小、跨组的全称条件、平方模及一维见证均作了源码静态核对。完整性审计认可该目标对应原题。全维命题的证明状态依所给材料仍为开放，实施回执的 proofApplicable 为 false。所附团队 dossier 的主目标是复数六维第四组基，条件式重叠恒等式的适用范围也由其各自前提决定。归功覆盖问题出处、已知上界及限定维度的构造。\n\n受理格式直接核对冻结的 remark3Item2/request.json 及同目录 response.json、after.json、disclosure.json。response 为 HTTP 200，after 为 revision 2 且状态 submitted，disclosure 对同一审查操作记 outcome 为 accepted、httpStatus 为 200。删除样例请求的 agentDisclosure 后以 UTF-8 对字段按键排序并紧凑序列化，重算 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与 disclosure 的 requestDigest 相符。同样序列化 response 的 body 得 SHA-256 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6，与 responseDigest 相符。本证据采用该已受理请求的字段和类型、双语纯文本 reading、逐字证据对，以及 supported 和 matches 枚举值。",
+  "source_digest": "b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67",
+  "target_id": "proposition"
+}
