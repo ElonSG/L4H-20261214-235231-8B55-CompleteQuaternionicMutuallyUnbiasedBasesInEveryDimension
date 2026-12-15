@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$",
+      "id": "positive-dimension",
+      "lean_fragment": "∀ d : ℕ, 0 < d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the inner product $\\langle u,v\\rangle=\\sum_{r=1}^{d}\\overline{u_r}\\,v_r$",
+      "id": "right-quaternionic-inner-product",
+      "lean_fragment": "let inner (u v : Fin d → Quaternion ℝ) : Quaternion ℝ :=\n      Finset.univ.sum (fun r : Fin d => star (u r) * v r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a family of $2d+1$ distinct pairwise mutually unbiased orthonormal bases? For $d\\ge 2$, this number is the upper bound for a family and defines a complete family.",
+      "id": "complete-family-size",
+      "lean_fragment": "∃ bases : Fin (2 * d + 1) → Fin d → Fin d → Quaternion ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct pairwise mutually unbiased orthonormal bases",
+      "id": "distinct-bases",
+      "lean_fragment": "Function.Injective bases",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two orthonormal bases $B$ and $C$",
+      "id": "orthonormal-bases",
+      "lean_fragment": "(∀ (b : Fin (2 * d + 1)) (i j : Fin d),\n        inner (bases b i) (bases b j) = (if i = j then 1 else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad\\text{for all }u\\in B,\\ v\\in C.",
+      "id": "all-cross-pairs",
+      "lean_fragment": "∀ (b c : Fin (2 * d + 1)), b ≠ c → ∀ i j : Fin d,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|\\langle u,v\\rangle|^2=\\frac{1}{d}",
+      "id": "squared-overlap",
+      "lean_fragment": "let q := inner (bases b i) (bases c j)\n        q.re ^ 2 + q.imI ^ 2 + q.imJ ^ 2 + q.imK ^ 2 = (1 : ℝ) / (d : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In dimension one the condition is automatic for any two unit basis vectors, and three distinct singleton bases are given by $1,\\mathrm{i},\\mathrm{j}$.",
+      "id": "one-dimensional-case",
+      "lean_fragment": "∃ bases : Fin (2 * d + 1) → Fin d → Fin d → Quaternion ℝ,\n      Function.Injective bases",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove existence in every such dimension or give a dimension in which a family of the stated size is impossible.",
+      "id": "existence-or-counterexample",
+      "lean_fragment": "∀ d : ℕ, 0 < d →\n    let inner (u v : Fin d → Quaternion ℝ) : Quaternion ℝ :=\n      Finset.univ.sum (fun r : Fin d => star (u r) * v r)\n    ∃ bases : Fin (2 * d + 1) → Fin d → Fin d → Quaternion ℝ,",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04a6cd63b3ecf1e55a08bb942153fb2acb99fb53",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement asks for exactly two times the dimension plus one distinct orthonormal bases in each positive dimension of a standard right quaternionic space. It specifies the squared overlap for every pair of vectors from different bases. Dimension one has an explicit witness, and general existence remains open in the cited record.",
+      "credit": "Daniel McNulty and Stefan Weigert document the all-dimensions question in their 2024 review and retain it in the 2026 revision. Priority for posing it remains undetermined. Chterental and Đoković proved the upper bound and gave a complete family in dimension two. The review credits Hoggar with examples in dimensions two and four and Kantor with a construction for positive powers of four.",
+      "motivation": "Mutually unbiased bases make outcomes uniform in one basis when the state is a vector from another. The review asks whether the upper bound on the number of such quaternionic bases can be attained in every dimension where the bound applies.",
+      "statement": "For every positive integer $d$, does the right quaternionic Hilbert space $\\mathbb{H}^d$ admit a family of $2d+1$ distinct pairwise mutually unbiased orthonormal bases? For $d\\ge 2$, this number is the upper bound for a family and defines a complete family.\n\nFor the inner product $\\langle u,v\\rangle=\\sum_{r=1}^{d}\\overline{u_r}\\,v_r$, two orthonormal bases $B$ and $C$ are mutually unbiased when\n$$\n|\\langle u,v\\rangle|^2=\\frac{1}{d}\\qquad\\text{for all }u\\in B,\\ v\\in C.\n$$\nProve existence in every such dimension or give a dimension in which a family of the stated size is impossible.",
+      "title": "Complete Quaternionic Mutually Unbiased Bases in Every Dimension"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求每个正维的标准右四元数空间都有恰好两倍维数加一组不同的正交归一基，并逐对规定异基向量的内积模平方。一维有直接见证，所引文献中的一般存在性仍待解决。",
+      "credit": "Daniel McNulty 与 Stefan Weigert 在二零二四年的综述中记录全维问题，并在二零二六年的修订版保留该问。最早提出者仍待考。Chterental 与 Đoković 证明了上界并给出二维完整组。综述将二维、四维的完整例子归于 Hoggar，将维度为四的正整数次幂时的构造归于 Kantor。",
+      "motivation": "在一组互无偏基中取一个向量作为状态，用另一组基测量时，各结果等可能。综述追问在组数上界适用的每个四元数维度中，能否达到这个上界。",
+      "statement": "对每个正整数 $d$，右四元数 Hilbert 空间 $\\mathbb{H}^d$ 中是否存在由 $2d+1$ 组不同的正交归一基组成的两两互无偏基组？当 $d\\ge 2$ 时，$2d+1$ 是基组大小的上界，达到该上界称为完整。\n\n内积取 $\\langle u,v\\rangle=\\sum_{r=1}^{d}\\overline{u_r}\\,v_r$。若正交归一基 $B$ 和 $C$ 满足\n$$\n|\\langle u,v\\rangle|^2=\\frac{1}{d}\\qquad (u\\in B,\\ v\\in C),\n$$\n则称这两组基互无偏。请证明每个这样的维度均存在所求基组，或给出一个维度并证明该维度不可能达到所要求的组数。",
+      "title": "任意维度的四元数空间是否存在完整的互无偏基组"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-235231-8B55-CompleteQuaternionicMutuallyUnbiasedBasesInEveryDimension",
+  "review_scope": {
+    "boundary_cases": "d = 0 时 0 < d 不成立。一维按单位向量区分单列基，取 1、i、j，三个单列基均满足互无偏等式。二维起适用 2d+1 上界，二维五组与四维九组有源文献所载构造，三维的完整组需要七组。",
+    "correspondence": {
+      "conclusion": "每个正整数 d 都有一个恰含 2d+1 组不同正交归一基的见证，且各组两两互无偏。经典地，否定该全称命题等价于存在一个正整数维度，在该维度所有候选族均无法满足这些条件。",
+      "correspondence": "Target 第 4 行给出正维量词，第 5 至 6 行按坐标求标准右内积，第 7 至 8 行给出见证的大小和组间单射，第 9 至 10 行给出基内单位 Gram 矩阵，第 11 至 13 行给出跨组全称等式。对 d ≥ 2，单位向量共用一条四元数直线会产生模平方 1，故跨组等式保证即使忽略列次序和单位相位，各组仍相异。一维取三个不同单位向量即可满足该命题。",
+      "definitions": "ℍᵈ 是标准右四元数内积空间，内积为 Σᵣ conj(uᵣ)vᵣ。每组由 d 个正交单位列组成。对任意两组异基，从每组选一列所得内积的四元数模平方须为 1/d。对 d ≥ 2，完整指达到 2d+1 组。https://arxiv.org/pdf/0708.4051v1#page=21 https://arxiv.org/pdf/0708.4051v1#page=22",
+      "hypotheses": "唯一外部前提是 d 是正整数。基内条件约束所有列下标。跨组条件约束每一对不同的组下标及各自任意列下标，两个列下标可以相同。",
+      "reviewer": "site-review-f9cVUwpbX3fjn-lOR-Le8jh_sMZi5fi-xeouKppARwI",
+      "scope": "按冻结修订 1 对照两版原文、先行结果、出版实施请求和管理坐标。Chterental 与 Đoković 的 Problem 6.3 涉及三维中不可扩张组的分类。冻结目标的全维存在性在所给文献和实施记录中仍待解决。目标采用静态源码审阅。https://arxiv.org/pdf/0708.4051v1#page=28 https://arxiv.org/pdf/2410.23997v2#page=66",
+      "source_statement": "Daniel McNulty 与 Stefan Weigert 在综述 arXiv:2410.23997v1 第 56 页 §9.3 记载任意维度的四元数空间是否存在完整互无偏基组这一未编号问题。2026 年 3 月 26 日公开的 v2 第 66 页保留同一句。v1 第 55 至 56 页和 v2 第 65 至 66 页给出完整组的大小及已知例子。https://arxiv.org/pdf/2410.23997v1#page=55 https://arxiv.org/pdf/2410.23997v1#page=56 https://arxiv.org/pdf/2410.23997v2#page=65 https://arxiv.org/pdf/2410.23997v2#page=66"
+    },
+    "dependencies": "Target 导入 Mathlib，使用实四元数及其共轭、乘法和四个实坐标，以及 Fin、有限求和、自然数到实数的嵌入和函数单射。数学对应使用四元数模平方公式、有限维右向量空间的维数定理和互无偏基组的投影维数上界。https://arxiv.org/pdf/0708.4051v1#page=21 https://arxiv.org/pdf/0708.4051v1#page=22",
+    "domains": "d 遍历所有正自然数。组下标属于 Fin (2*d+1)，组内列下标与向量坐标分别属于 Fin d。向量取值于 Quaternion ℝ，内积为四元数，跨组等式的两边是实数。",
+    "nonvacuity": "d = 1 有全部条件的直接见证，d = 2 有原文 Theorem 5.3 的五组见证。任取 d > 0，标准坐标基已实现基内条件。任取两个不同组下标，Fin d 非空，故至少有一对向量必须满足跨组等式。https://arxiv.org/pdf/0708.4051v1#page=23",
+    "preparer": "site-publication-04a6cd63b3ecf1e55a08bb942153fb2acb99fb53",
+    "reviewer": "site-review-f9cVUwpbX3fjn-lOR-Le8jh_sMZi5fi-xeouKppARwI",
+    "source_sha256": "b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67",
+    "target_digest": "723c05e41c8980de80fada8f87ce6401107af01510304337cb1d188c1bedad35"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel McNulty",
+      "Stefan Weigert"
+    ],
+    "locator": "Version one of the review. Page fifty-six, Subsection Nine dot Three, the paragraph opening with the existence of complete sets in general quaternionic spaces.",
+    "path": "README.md",
+    "prior_credit": "Chterental and Đoković proved the upper bound in dimensions at least two. Problem Six dot Three in their preprint asks for the classification of unextendible sets in dimension three. The review credits Hoggar with complete examples in dimensions two and four and Kantor with complete examples in dimensions that are positive powers of four via symplectic spreads. McNulty and Weigert document the all-dimensions question in the 2024 review. Absolute priority remains undetermined.",
+    "revision": "04a6cd63b3ecf1e55a08bb942153fb2acb99fb53",
+    "sha256": "b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67"
+  },
+  "source_digest": "b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67",
+  "sources": {
+    "README.md": {
+      "sha256": "b00eaecaa011aeada542f7bf7a52433e16134e10a610bd560191af7aa8498c67"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d →\n    let inner (u v : Fin d → Quaternion ℝ) : Quaternion ℝ :=\n      Finset.univ.sum (fun r : Fin d => star (u r) * v r)\n    ∃ bases : Fin (2 * d + 1) → Fin d → Fin d → Quaternion ℝ,\n      Function.Injective bases ∧\n      (∀ (b : Fin (2 * d + 1)) (i j : Fin d),\n        inner (bases b i) (bases b j) = (if i = j then 1 else 0)) ∧\n      (∀ (b c : Fin (2 * d + 1)), b ≠ c → ∀ i j : Fin d,\n        let q := inner (bases b i) (bases c j)\n        q.re ^ 2 + q.imI ^ 2 + q.imJ ^ 2 + q.imK ^ 2 = (1 : ℝ) / (d : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "723c05e41c8980de80fada8f87ce6401107af01510304337cb1d188c1bedad35"
+  },
+  "target_id": "proposition"
+}
